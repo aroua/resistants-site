@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Déployer - Projet Citoyen</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    .deployer-white-section {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .deployer-white-section h2,
+    .deployer-white-section h3,
+    .deployer-white-section h4,
+    .deployer-white-section h5,
+    .deployer-video h2 {
+      color: var(--color-primary);
+    }
+
+    .deployer-white-section p,
+    .deployer-white-section li,
+    .deployer-video p {
+      color: #000000;
+    }
+
+    .deployer-card,
+    .deployer-feature-box,
+    .deployer-video-box,
+    .deployer-text-box {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .deployer-card {
+      height: 100%;
+      padding: 28px 24px;
+    }
+
+    .deployer-card h5 {
+      color: var(--color-primary);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .deployer-card p,
+    .deployer-card li {
+      color: #000000;
+      line-height: 1.8;
+    }
+
+    .deployer-feature-box {
+      padding: 26px;
+    }
+
+    .deployer-feature-box img,
+    .deployer-gallery img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .deployer-feature-box img {
+      height: 340px;
+    }
+
+    .deployer-feature-content h3 {
+      color: var(--color-primary);
+      margin-bottom: 18px;
+    }
+
+    .deployer-feature-content p {
+      color: #000000;
+      line-height: 1.8;
+    }
+
+    .deployer-gallery .gallery-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      height: 100%;
+    }
+
+    .deployer-gallery img {
+      height: 250px;
+    }
+
+    .deployer-gallery .gallery-body {
+      padding: 18px 18px 20px;
+    }
+
+    .deployer-gallery h5 {
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+
+    .deployer-gallery p {
+      color: #000000;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .deployer-video {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .deployer-video-box {
+      max-width: 980px;
+      margin: 0 auto 24px;
+      overflow: hidden;
+    }
+
+    .deployer-video-box iframe {
+      width: 100%;
+      height: 540px;
+      border: 0;
+      display: block;
+    }
+
+    .deployer-text-box {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 30px;
+    }
+
+    .deployer-text-box p {
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .deployer-cta-list {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .deployer-cta-list li {
+      margin-bottom: 12px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .deployer-feature-box img {
+        height: 240px;
+        margin-bottom: 18px;
+      }
+
+      .deployer-gallery img {
+        height: 220px;
+      }
+
+      .deployer-video-box iframe {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const toggler = document.querySelector('.navbar-toggler');
+    const menu = document.querySelector('#navbarNav');
+
+    menu.addEventListener('shown.bs.collapse', function () {
+        toggler.style.display = 'none';
+    });
+
+    menu.addEventListener('hidden.bs.collapse', function () {
+        toggler.style.display = 'flex';
+    });
+
+});
+</script>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+    <img src="images/logo-resistants-vaudais.jpg"
+         alt="Logo Résistants Vaudais"
+         class="site-logo">
+
+    <span>Les Résistants Citoyens</span>
+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="projet.html">Le projet</a></li>
+        <li class="nav-item"><a class="nav-link" href="resistants.html">Le point de départ</a></li>
+        <li class="nav-item"><a class="nav-link active" href="deployer.html">Déployer</a></li>
+		<li class="nav-item"><a class="nav-link" href="film.html">Film & Conférence</a></li>
+        <li class="nav-item"><a class="nav-link" href="actualites.html">Actualités</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/ancrage.jpg" alt="Déployer le projet dans sa ville" />
+    </div>
+
+    <div class="hero-overlay">
+      <div class="container text-center hero-content">
+        <h1 class="animate__animated animate__fadeInDown">Déployer le projet dans sa ville</h1>
+        <p class="lead animate__animated animate__fadeInUp">
+          Faire vivre l’histoire, engager les jeunes, connecter les territoires en France et en Europe
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container py-5 text-center">
+    <h2>Déployer une dynamique locale, nationale et européenne</h2>
+    <p class="mt-4">
+      Le projet a été conçu pour être déployé dans d’autres villes, auprès de collectivités, d’associations, d’établissements scolaires et d’acteurs de la jeunesse et de la culture.
+ Il repose sur une idée simple : partir d’une histoire locale, mobiliser les acteurs du territoire et construire un parcours qui donne aux jeunes une place active.
+    </p>
+  </section>
+
+  <section class="deployer-white-section py-5">
+    <div class="container">
+      <h5 class="text-center">À qui s’adresse le projet ?</h5>
+      <div class="row mt-5 g-4">
+        <div class="col-md-4 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Collectivités</h5>
+            <p>
+              Communes, services municipaux, structures jeunesse et culture,
+              souhaitant porter ou accompagner une dynamique locale.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Associations</h5>
+            <p>
+              Rejoignez un réseau d’initiatives locales et européennes. Acteurs de la mémoire,
+              de l’éducation, de la culture ou de la jeunesse, désireux de s’impliquer dans des actions concrètes.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Établissements scolaires</h5>
+            <p>
+              Collèges, lycées et écoles, pour intégrer le projet dans des parcours pédagogiques et éducatifs
+              et proposer aux élèves une expérience concrète, ouverte sur l’Europe.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center">Les étapes de mise en œuvre</h2>
+
+      <div class="row mt-5 g-4">
+        <div class="col-md-6 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Construction du projet local</h5>
+            <p>
+              Mobilisez les acteurs de votre territoire, construisez des actions adaptées
+              (ateliers, rencontres, projections, expéditions dans le Vercors…) et impliquez
+              les jeunes dès le départ.			
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Articulation avec le cadre national et européen</h5>
+            <p>
+              Inscrivez votre projet dans une dynamique plus large : nationale,
+              mais aussi européenne, en lien avec des réseaux de villes et de partenaires
+              engagés dans des démarches similaires.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center">Conditions de réussite</h2>
+
+      <div class="row mt-5 g-4">
+        <div class="col-md-4 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Partenariats solides</h5>
+            <p>
+              Une coopération étroite entre collectivités, écoles, associations et partenaires locaux…
+              mais aussi des ouvertures vers des partenaires européens.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Implication des jeunes</h5>
+            <p>
+              Les jeunes deviennent acteurs du projet, ici et ailleurs en Europe,
+              en participant à des échanges, rencontres et projets communs.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Ancrage territorial et ouverture européenne</h5>
+            <p>
+              Le projet prend racine dans l’histoire locale tout en s’inscrivant dans une réflexion
+              plus large sur l’histoire et l’identité à l’échelle européenne.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deployer-feature-box mt-5 animate-on-scroll">
+        <div class="row align-items-center g-4">
+          <div class="col-md-6">
+            <img src="images/ancrage.jpg" alt="Ancrage territorial et ouverture européenne">
+          </div>
+          <div class="col-md-6 deployer-feature-content">
+            <h3>Ancrage territorial et ouverture européenne</h3>
+            <p>
+              Chaque territoire peut s’appuyer sur sa propre histoire, ses lieux de mémoire,
+              ses habitants, ses associations et ses établissements pour créer une dynamique locale forte.
+            </p>
+            <p>
+              Cet ancrage n’est pas un enfermement : il devient au contraire un point d’ouverture vers d’autres villes,
+              d’autres jeunesses et d’autres mémoires en France et en Europe.
+            </p>
+            <p>
+              Le projet relie ainsi la proximité du terrain à une ambition collective plus large,
+              tournée vers la citoyenneté européenne, l’échange et la coopération.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center">Formats possibles</h2>
+      <p class="text-center mt-3">
+        Le projet est modulable et peut se décliner de multiples façons.
+      </p>
+
+      <div class="row mt-5 g-4 deployer-gallery">
+        <div class="col-md-4 animate-on-scroll">
+          <div class="gallery-card">
+            <img src="images/D4%20(1).jpg" alt="Ateliers">
+            <div class="gallery-body">
+              <h5>Ateliers</h5>
+              <p>
+                Travaux pédagogiques, rencontres, recherches, échanges avec des partenaires locaux ou européens.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 animate-on-scroll">
+          <div class="gallery-card">
+            <img src="images/D4.jpg" alt="Parcours éducatifs">
+            <div class="gallery-body">
+              <h5>Parcours éducatifs</h5>
+              <p>
+                Projets sur la durée intégrant sorties, visites, échanges et productions
+                comme des films, des expositions ou des restitutions collectives.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 animate-on-scroll">
+          <div class="gallery-card">
+            <img src="images/D4%20.jpg" alt="Actions citoyennes">
+            <div class="gallery-body">
+              <h5>Actions citoyennes</h5>
+              <p>
+                Participation aux commémorations, organisation d’événements, création de contenus,
+                expéditions mémorielles dans le Vercors et rencontres avec d’autres groupes en Europe.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deployer-white-section py-5">
+    <div class="container">
+      <h5 class="text-center">Accompagnement et mise en réseau</h5>
+
+      <div class="row mt-5 g-4">
+        <div class="col-md-6 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Un appui méthodologique</h5>
+            <p>
+              Des outils, des ressources et un accompagnement pour structurer votre projet
+              et faciliter sa mise en œuvre.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 animate-on-scroll">
+          <div class="deployer-card">
+            <h5>Une mise en réseau à l’échelle européenne</h5>
+            <p>
+              Intégrez des réseaux locaux en France et en Europe, déjà engagés ou en cours de développement.
+              Participez à des échanges, construisez des projets communs et contribuez à une dynamique collective
+              autour de l’histoire, de la jeunesse et de la citoyenneté européenne.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center">Pourquoi s’engager ?</h2>
+	        <p class="text-center mt-3">
+        Déployer ce projet dans votre ville, c’est fédérer les acteurs locaux autour d’un projet porteur de sens, donner aux jeunes un rôle actif, valoriser votre territoire et participer à la construction de réseaux citoyens en France et en Europe.
+      </p>
+	   
+      <div class="row mt-5 g-4">
+        <div class="col-md-6 animate-on-scroll">
+          <div class="deployer-card">
+            <ul class="deployer-cta-list">
+              <li>Fédérer les acteurs locaux autour d’un projet concret et porteur de sens</li>
+              <li>Donner aux jeunes un rôle actif et une ouverture européenne</li>
+              <li>Valoriser votre territoire à travers une dynamique nationale et internationale</li>
+              <li>Participer à la construction de réseaux européens autour de l’histoire et de l’engagement citoyen</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6 animate-on-scroll">
+          <div class="deployer-card">
+            <p>
+              C’est faire dialoguer les territoires, relier les histoires locales à une histoire commune,
+              et construire ensemble une citoyenneté européenne vivante et engagée.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-section text-center py-5">
+    <div class="container">
+      <h2>Faire vivre l’histoire, ici et ailleurs</h2>
+      <a href="contact.html" class="btn btn-primary btn-lg mt-4">
+        Rejoindre la dynamique
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Projet Citoyen. Tous droits réservés.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function isInViewport(element) {
+  const rect = element.getBoundingClientRect();
+  return rect.top < window.innerHeight && rect.bottom > 0;
+}
+
+const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+function animateOnScroll() {
+  animatedElements.forEach(el => {
+    if (isInViewport(el) && !el.classList.contains('animate__animated')) {
+      el.classList.add('animate__animated', 'animate__fadeInUp');
+    }
+  });
+}
+
+window.addEventListener('scroll', animateOnScroll);
+window.addEventListener('load', animateOnScroll);
+</script>
+
+</body>
+</html>

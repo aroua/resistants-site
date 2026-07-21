@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Résistants Beauvais - Projet Citoyen</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- ✅ AJOUT : forcer le texte en blanc sur C3 + C4 -->
+  <style>
+    /* Cards lisibles sur fond sombre */
+    .text-white-section .card {
+      border: 1px solid rgba(255,255,255,0.25) !important;
+    }
+
+    .text-white-section a,
+    .text-white-section .text-muted {
+      color: #fff !important;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const toggler = document.querySelector('.navbar-toggler');
+    const menu = document.querySelector('#navbarNav');
+
+    menu.addEventListener('shown.bs.collapse', function () {
+        toggler.style.display = 'none';
+    });
+
+    menu.addEventListener('hidden.bs.collapse', function () {
+        toggler.style.display = 'flex';
+    });
+
+});
+</script>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+    <img src="images/logo-resistants-vaudais.jpg"
+         alt="Logo Résistants Vaudais"
+         class="site-logo">
+
+    <span>Les Résistants Citoyens</span>
+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="projet.html">Le projet</a></li>
+        <li class="nav-item"><a class="nav-link active" href="resistants.html">Le point de départ</a></li>
+        <li class="nav-item"><a class="nav-link" href="deployer.html">Déployer</a></li>
+				<li class="nav-item"><a class="nav-link" href="film.html">Film & Conférence</a></li>
+        <li class="nav-item"><a class="nav-link" href="actualites.html">Actualités</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO (style identique à projet.html) -->
+<section class="hero">
+  <div class="hero-bg">
+    <!-- Mets une image existante de ton dossier /images/ -->
+    <img src="images/IMG1.jpeg" alt="Résistants Vaudais" />
+  </div>
+
+  <div class="hero-overlay">
+    <div class="container text-center hero-content">
+      <h1 class="animate__animated animate__fadeInDown">
+        Résistants Vaudais
+      </h1>
+      <p class="lead animate__animated animate__fadeInUp">
+       Transmettre, ce n’est pas seulement se souvenir, mais choisir ce que l’on fait de cette histoire aujourd’hui.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- B. Le projet : une dynamique citoyenne nationale -->
+<section class="projet-section">
+  <div class="projet-box">
+    <div class="projet-content">
+      <div class="projet-text">
+        <h2>Le projet : une dynamique citoyenne nationale</h2>
+        <p>
+          La Résistance n’est pas seulement une page d’histoire.
+          C’est une boussole citoyenne face aux défis d’aujourd’hui.
+        </p>
+        <p>
+          Pour beaucoup de jeunes, le passé semble lointain, trop scolaire, parfois moralisateur.
+          Pourtant, la mémoire n’a jamais été aussi actuelle.
+        </p>
+        <p>
+          Notre ambition : faire de la mémoire un miroir du présent, un outil pour penser, agir
+          et résister à l’indifférence, au complotisme et au repli.
+        </p>
+      </div>
+
+      <div class="projet-image">
+        <img src="images/IMG2.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Démarche commune -->
+<section class="container py-5 text-center">
+  <h2>Une démarche commune</h2>
+  <p class="mt-4">
+    Un cadre national partagé donne sens et cohérence à l’ensemble,
+    tout en laissant à chaque territoire la liberté d’inventer sa “bande de résistants”
+    contemporains.
+  </p>
+  <p>
+    Chaque initiative contribue à une identité collective :
+    une communauté qui fait vivre l’esprit de résistance à travers les générations.
+  </p>
+</section>
+
+<!-- Réseau -->
+<section class="reseau py-5">
+  <div class="container">
+
+    <div class="reseau-box">
+      <div class="row align-items-center">
+        
+        <div class="col-md-6 animate-on-scroll">
+          <img src="images/IMG3.jpg" class="img-fluid projet-img" alt="">
+        </div>
+
+        <div class="col-md-6 animate-on-scroll">
+          <h2>Une dynamique en réseau</h2>
+          <ul class="list-unstyled mt-4">
+          <li>✔ Mutualiser les expériences pour grandir ensemble.</li>
+          <li>✔ Partager outils et ressources pour renforcer chaque initiative.</li>
+          <li>✔ Faire réseau à l’échelle de la métropole, de la région et du pays, jusqu’à l’Europe.</li>
+          <li>✔ Tisser une toile citoyenne où la mémoire devient langage commun.</li>
+        </ul>
+        <p class="mt-3">
+          Ici, la mémoire devient un langage commun et un moteur d’action pour construire l’avenir.
+        </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- C. Point de départ -->
+<section class="container py-5 text-center">
+  <h2>Le point de départ</h2>
+  <p class="mt-3">
+    Transmettre, ce n’est pas seulement se souvenir, mais choisir ce que l’on fait de cette histoire aujourd’hui.
+  </p>
+</section>
+
+  <!-- C1 -->
+ <section class="reseau py-5">
+  <div class="container">
+
+    <div class="reseau-box">
+      <div class="row align-items-center">
+
+        <div class="col-md-6 animate-on-scroll">
+          <div class="projet-image">
+            <img src="images/IMG4.jpeg" alt="">
+          </div>
+        </div>
+
+        <div class="col-md-6 animate-on-scroll">
+          <h3>Un territoire pilote</h3>
+
+          <p>
+            Tout a commencé à Vaulx-en-Velin. À quelques rues des jeunes du projet, des femmes et des hommes ont résisté pendant la Seconde Guerre mondiale.
+          </p>
+
+          <p>
+            Ils n’étaient pas des héros de manuels, mais des voisins, des ouvriers, des familles qui ont fait des choix
+            face à l’injustice.
+			 Ils n’étaient pas des héros de manuel, mais des voisins, des ouvriers, des familles confrontés à des choix extraordinaires.
+          </p>
+
+          <p>
+            C’est dans cette ville populaire, traversée par les questions d’identité, de racisme et de discriminations, qu’est né un laboratoire citoyen pour relier cette histoire aux réalités d’aujourd’hui.
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+  
+
+  <!-- C2 -->
+<section class="reseau py-5">
+  <div class="container">
+
+    <div class="reseau-box">
+      <div class="row align-items-center">
+
+        <div class="col-md-6 animate-on-scroll">
+          <h3>Naissance du projet</h3>
+          <p>
+ En 2022, un premier groupe de jeunes se lance : présentation de l’histoire de la Résistance locale, de la figure de Maurice Luya et des objectifs citoyens du projet.
+          </p>
+          <p>
+ Le déclic vient lors de la rencontre avec Jean-Olivier Viout, magistrat et passeur de mémoire. Face à lui, les jeunes posent des questions directes et découvrent une Résistance faite de doutes, de risques et de décisions humaines.
+          </p>
+          <p>
+           Ils comprennent alors que résister n’était pas une posture héroïque, mais un choix concret, qui les renvoie à une question simple : que ferions-nous à leur place aujourd’hui ?
+</strong>
+          </p>
+        </div>
+
+        <div class="col-md-6 animate-on-scroll">
+          <div class="projet-image projet-image-faces">
+            <img src="images/IMG5.jpg" alt="">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+ <!-- C3 -->
+<section class="experience-section py-5">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h3>Une expérience fondatrice</h3>
+      <p class="experience-intro">
+        Très vite, la mémoire sort des salles de classe pour se vivre sur le terrain.
+      </p>
+    </div>
+
+    <div class="experience-timeline">
+
+      <div class="experience-item">
+        <div class="experience-year">2022</div>
+		  <div class="experience-dot"></div>
+        <div class="experience-card">
+		    <div class="experience-icon">⛰</div>
+          <h5>Séjour mémoriel dans le Vercors</h5>
+          <p>
+            Musée, mémorial de Vassieux, sites de maquis :
+            les jeunes marchent sur les chemins empruntés par les résistants.
+          </p>
+          <em>Que ressent-on quand on marche sur les chemins des résistants ?</em>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-year">2023</div>
+		  <div class="experience-dot"></div>
+        <div class="experience-card">
+		    <div class="experience-icon">🏛️</div>
+          <h5>Cérémonie du 8 mai à Vaulx-en-Velin</h5>
+          <p>
+            Textes, prise de parole, dépôt de gerbes aux côtés des élus et des habitants.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-year">2023</div>
+		  <div class="experience-dot"></div>
+        <div class="experience-card">
+		    <div class="experience-icon">🏫</div>
+          <h5>Visite du Camp des Milles</h5>
+          <p>
+            Une réflexion sur le racisme, l’antisémitisme et la haine de l’autre.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-year">2024</div>
+		  <div class="experience-dot"></div>
+        <div class="experience-card">
+		    <div class="experience-icon">👥</div>
+          <h5>Échange franco-allemand à Bad Sulza</h5>
+          <p>
+            Une ouverture européenne pour comparer les points de vue
+            et faire de la mémoire un langage commun.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-year">Film</div>
+		  <div class="experience-dot"></div>
+        <div class="experience-card">
+		    <div class="experience-icon">🎬</div>
+          <h5>« Sur les pas des résistants »</h5>
+          <p>
+            Enquête, écriture, tournage, montage et projection au Pathé Carré de Soie.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="experience-conclusion">
+      Les Résistants Vaudais ne demandent pas aux jeunes d’apprendre l’histoire.
+      Ils leur proposent de se situer par rapport à elle.
+    </p>
+
+  </div>
+</section>
+
+<!-- CTA final (comme projet.html) -->
+<section class="container text-center py-5">
+    <h2>
+      Résister, aujourd’hui :
+      transformer la mémoire en action, ensemble.
+    </h2>
+    <a href="contact.html" class="btn btn-primary btn-lg mt-4">
+      Rejoindre la dynamique
+    </a>
+</section>
+
+</main>
+
+<footer>
+  &copy; 2026 Projet Citoyen. Tous droits réservés.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function isInViewport(element) {
+  const rect = element.getBoundingClientRect();
+  return rect.top < window.innerHeight && rect.bottom > 0;
+}
+
+const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+function animateOnScroll() {
+  animatedElements.forEach(el => {
+    if (isInViewport(el) && !el.classList.contains('animate__animated')) {
+      el.classList.add('animate__animated', 'animate__fadeInUp');
+    }
+  });
+}
+
+window.addEventListener('scroll', animateOnScroll);
+window.addEventListener('load', animateOnScroll);
+</script>
+
+</body>
+</html>

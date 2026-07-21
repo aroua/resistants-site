@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Film - Résistants Vaudais</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+   .film-page {
+  background: #ffffff;
+  color: #1b3b36;
+  padding: 140px 0 90px;
+}
+
+.film-header {
+  max-width: 950px;
+  margin: 0 auto 50px;
+}
+
+.film-header h1 {
+  color: #00796b;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.film-header p {
+  color: #1b3b36;
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+.film-video-box {
+  max-width: 1000px;
+  margin: 0 auto 60px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+  background: #000;
+}
+
+.film-video-box video {
+  width: 100%;
+  display: block;
+}
+
+.film-content {
+  max-width: 950px;
+  margin: 0 auto;
+  background: #f7faf9;
+  border-radius: 26px;
+  padding: 50px 60px;
+  border-left: 7px solid #00796b;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.film-content h2 {
+  color: #00796b;
+  font-weight: 850;
+  margin-top: 40px;
+  margin-bottom: 18px;
+}
+
+.film-content h2:first-of-type {
+  margin-top: 35px;
+}
+
+.film-content p {
+  color: #1b3b36;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 768px) {
+  .film-page {
+    padding: 120px 0 60px;
+  }
+
+  .film-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .film-content {
+    padding: 32px 24px;
+  }
+}
+  </style>
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const toggler = document.querySelector('.navbar-toggler');
+    const menu = document.querySelector('#navbarNav');
+
+    menu.addEventListener('shown.bs.collapse', function () {
+        toggler.style.display = 'none';
+    });
+
+    menu.addEventListener('hidden.bs.collapse', function () {
+        toggler.style.display = 'flex';
+    });
+
+});
+</script>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/logo-resistants-vaudais.jpg"
+           alt="Logo Résistants Vaudais"
+           class="site-logo"
+           style="width:42px;height:42px;border-radius:50%;margin-right:10px;">
+      <span>Les Résistants Citoyens</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="projet.html">Le projet</a></li>
+        <li class="nav-item"><a class="nav-link" href="resistants.html">Le point de départ</a></li>
+        <li class="nav-item"><a class="nav-link" href="deployer.html">Déployer</a></li>
+        <li class="nav-item"><a class="nav-link active" href="film.html">Film & Conférence</a></li>
+        <li class="nav-item"><a class="nav-link" href="actualites.html">Actualités</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+ <main>
+
+  <section class="film-page">
+
+    <div class="container">
+
+      <div class="film-header text-center">
+        <h1>Sur les pas des Résistants Vaudais</h1>
+        <p>
+          Un film réalisé avec des jeunes pour transmettre autrement
+          l’histoire des Résistants Vaudais.
+        </p>
+      </div>
+
+      <div class="film-video-box">
+        <video controls preload="metadata">
+          <source src="video/Teaser_V1.1.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+      </div>
+
+      <div class="film-content">
+
+        <p>
+          <strong>Sur les pas des Résistants Vaudais</strong> est un film né d’un projet collectif
+          mené avec des jeunes à partir de l’histoire de la Résistance locale.
+        </p>
+
+        <p>
+          À travers l’enquête, les rencontres, l’écriture, le tournage et le montage,
+          ils ont construit un récit sensible et incarné, capable de faire dialoguer mémoire,
+          engagement et regard sur le présent.
+        </p>
+
+        <h2>Une aventure collective</h2>
+
+        <p>
+          Ce film n’est pas seulement un support de diffusion. C’est une expérience de travail
+          en groupe, de recherche et de création.
+        </p>
+
+        <p>
+          Les jeunes y ont découvert une autre manière d’entrer dans l’histoire :
+          par les questions, les rencontres, le témoignage et la réalisation concrète
+          d’un objet commun.
+        </p>
+
+        <p>
+          Cette démarche leur a permis de devenir acteurs de la transmission,
+          et non simples spectateurs de la mémoire.
+        </p>
+
+        <h2>Ce que raconte le film</h2>
+
+        <p>
+          Le film s’attache à faire résonner l’histoire des résistants vaudais
+          avec les défis d’aujourd’hui.
+        </p>
+
+        <p>
+          Il montre comment des jeunes peuvent se saisir d’un héritage local pour interroger
+          des sujets toujours actuels : l’engagement, le courage, la responsabilité,
+          le racisme, la fraternité et la citoyenneté.
+        </p>
+
+        <p>
+          En ce sens, il s’inscrit pleinement dans la logique du projet :
+          partir du local pour ouvrir une réflexion plus large, humaine et citoyenne.
+        </p>
+
+        <h2>La projection et la conférence</h2>
+
+        <p>
+          La projection du film a été pensée comme un moment de rencontre et de partage.
+        </p>
+
+        <p>
+          Autour du film, une conférence ou un temps d’échange permet de revenir sur le sens
+          du projet, la démarche de réalisation et les questions soulevées par les jeunes.
+        </p>
+
+        <p>
+          Ce temps de parole donne une dimension supplémentaire au film :
+          il devient un outil de discussion, de transmission et de dialogue avec les publics.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+</main>
+
+<footer>
+  &copy; 2026 Projet Citoyen. Tous droits réservés.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function isInViewport(element) {
+  const rect = element.getBoundingClientRect();
+  return rect.top < window.innerHeight && rect.bottom > 0;
+}
+
+const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+function animateOnScroll() {
+  animatedElements.forEach(el => {
+    if (isInViewport(el) && !el.classList.contains('animate__animated')) {
+      el.classList.add('animate__animated', 'animate__fadeInUp');
+    }
+  });
+}
+
+window.addEventListener('scroll', animateOnScroll);
+window.addEventListener('load', animateOnScroll);
+</script>
+
+</body>
+</html>

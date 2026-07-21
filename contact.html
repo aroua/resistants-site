@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Projet Citoyen</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body, main {
+      background-color: #ffffff !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contact-section {
+      background: #ffffff !important;
+      margin-top: 0;
+      border-radius: 0;
+      padding-top: 60px;
+      padding-bottom: 100px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 5;
+    }
+
+    .contact-section .container {
+      max-width: 1200px;
+    }
+
+    .contact-info-grid {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      color: #1b3b36;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+      border-left: 5px solid #2f7d73;
+    }
+
+    .contact-card h5 {
+      color: #1b3b36;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-card p {
+      color: #1b3b36;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-bottom: 0;
+    }
+
+    .contact-card strong {
+      color: #1b3b36;
+    }
+
+    .contact-card hr {
+      margin: 14px 0;
+      opacity: 0.15;
+    }
+
+    .ambassadeurs-list,
+    .partenaires-list {
+      columns: 2;
+      column-gap: 30px;
+    }
+
+    .ambassadeurs-list span,
+    .partenaires-list span {
+      display: block;
+      margin-bottom: 8px;
+      color: #1b3b36;
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .contact-form-box {
+      width: 100%;
+      max-width: 1150px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+      border-left: 5px solid #2f7d73;
+    }
+
+    .contact-form-box h3 {
+      color: #1b3b36;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .contact-form-box label {
+      color: #1b3b36;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .contact-form-box .form-control {
+      border-radius: 10px;
+      padding: 13px;
+      border: 1px solid #d7e3df;
+    }
+
+    .contact-form-box .form-control:focus {
+      border-color: #2f7d73;
+      box-shadow: none;
+    }
+
+    .btn-contact {
+      background-color: #2f7d73;
+      color: white;
+      border: 2px solid #2f7d73;
+      padding: 12px 30px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-contact:hover {
+      background-color: #265b54;
+      border-color: #265b54;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .success-message {
+      display: none;
+      background-color: #d1e7dd;
+      color: #0f5132;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+
+    .bot-field {
+      position: absolute !important;
+      left: -9999px !important;
+      top: auto !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+    }
+
+
+    .captcha-image-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .captcha-image-modal.show {
+      display: flex;
+    }
+
+    .captcha-image-box {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.30);
+      overflow: hidden;
+      border: 1px solid #d7e3df;
+    }
+
+    .captcha-image-header {
+      background: #2f7d73;
+      color: #ffffff;
+      padding: 18px 20px;
+    }
+
+    .captcha-image-header h4 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .captcha-image-header p {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .captcha-image-body {
+      padding: 18px;
+    }
+
+    .captcha-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .captcha-tile {
+      height: 95px;
+      border: 2px solid #d7e3df;
+      border-radius: 12px;
+      background: #f8fbfa;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      position: relative;
+      user-select: none;
+    }
+
+    .captcha-tile:hover {
+      border-color: #9bbdb6;
+      transform: translateY(-1px);
+    }
+
+    .captcha-tile.selected {
+      border-color: #2f7d73;
+      background: #eef8f5;
+      box-shadow: inset 0 0 0 3px rgba(47,125,115,0.18);
+    }
+
+    .captcha-tile.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2f7d73;
+      color: white;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .captcha-icon {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .captcha-label {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #1b3b36;
+      font-weight: 700;
+    }
+
+    .captcha-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      padding: 0 18px 18px;
+    }
+
+    .captcha-btn-secondary,
+    .captcha-btn-primary {
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      border: 0;
+    }
+
+    .captcha-btn-secondary {
+      background: #eef1f0;
+      color: #1b3b36;
+    }
+
+    .captcha-btn-primary {
+      background: #2f7d73;
+      color: #ffffff;
+    }
+
+    .captcha-feedback {
+      display: none;
+      margin: 12px 18px 0;
+      color: #842029;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .captcha-feedback.show {
+      display: block;
+    }
+
+    .captcha-verified-note {
+      display: none;
+      margin-top: 10px;
+      color: #0f5132;
+      font-weight: 700;
+    }
+
+    .captcha-verified-note.show {
+      display: block;
+    }
+
+    .error-message {
+      display: none;
+      background-color: #f8d7da;
+      color: #842029;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .partenaire-wrapper {
+      margin-top: 120px;
+    }
+
+    footer {
+      background-color: #1b3b36;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 991px) {
+      .partenaire-wrapper {
+        margin-top: 0;
+      }
+
+      .contact-card {
+        margin-bottom: 20px;
+      }
+
+      .ambassadeurs-list,
+      .partenaires-list {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .contact-hero {
+	   background-color: var(--color-bg-alt);
+        padding: 80px 0 80px;
+      }
+
+      .contact-section {
+        padding-top: 35px;
+      }
+
+      .contact-form-box {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container">
+
+  <a class="navbar-brand d-flex align-items-center" href="index.html">
+    <img src="images/logo-resistants-vaudais.jpg"
+         alt="Logo Résistants Vaudais"
+         class="site-logo">
+
+    <span>Les Résistants Citoyens</span>
+</a>
+
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Accueil</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="projet.html">Le projet</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="resistants.html">Le point de départ</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="deployer.html">Déployer</a>
+        </li>
+		<li class="nav-item"><a class="nav-link" href="film.html">Film & Conférence</a></li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="actualites.html">Actualités</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="contact.html">Contact</a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<main>
+
+<section class="contacts-intro py-5">
+  <div class="container">
+
+    <h2 class="section-title">
+      Contact
+    </h2>
+
+    <p class="mt-4 text-white">
+      Retrouvez l’équipe, les ambassadeurs, les partenaires et contactez-nous directement.
+    </p>
+
+  </div>
+</section>
+  <section class="contact-section">
+
+    <div class="container">
+
+      <div class="contact-form-box mb-5">
+
+        <h3>Contacter Nous</h3>
+
+        <form id="contactForm"
+              action="https://formspree.io/f/mqejvjwg"
+              method="POST">
+
+          <input type="hidden" name="destinataire" value="Nicolas DAMON">
+          <input type="hidden" name="_subject" value="Nouveau message depuis le site Résistants Citoyens">
+
+          <!-- Protection anti-spam Formspree : honeypot.
+               Les vrais visiteurs ne voient pas ce champ.
+               Les bots le remplissent souvent automatiquement. -->
+          <div class="bot-field" aria-hidden="true">
+            <label>Ne pas remplir ce champ</label>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Sert à bloquer les envois trop rapides côté navigateur. -->
+          <input type="hidden" id="formStartTime" name="formStartTime" value="">
+
+<div class="row g-3">
+
+  <div class="col-md-3">
+    <label>Nom</label>
+    <input type="text"
+           name="nom"
+           class="form-control"
+           placeholder="Votre nom"
+           required>
+  </div>
+
+  <div class="col-md-3">
+    <label>Prénom</label>
+    <input type="text"
+           name="prenom"
+           class="form-control"
+           placeholder="Votre prénom"
+           required>
+  </div>
+
+  <div class="col-md-3">
+    <label>Email</label>
+    <input type="email"
+           name="email"
+           class="form-control"
+           placeholder="Votre adresse email"
+           required>
+  </div>
+
+  <div class="col-md-3">
+    <label>Objet</label>
+    <input type="text"
+           name="objet"
+           class="form-control"
+           placeholder="Objet du message"
+           required>
+  </div>
+
+  <div class="col-12">
+    <label>Message</label>
+    <textarea name="message"
+              class="form-control"
+              rows="6"
+              placeholder="Votre message..."
+              required></textarea>
+  </div>
+
+  <input type="hidden" id="captchaVerified" name="captcha_verified" value="non">
+
+  <div class="col-12">
+    <div id="captchaVerifiedNote" class="captcha-verified-note">✓ Vérification anti-robot validée.</div>
+  </div>
+
+  <div class="col-12 mt-3">
+    <button type="submit" class="btn-contact">
+      Envoyer le message
+    </button>
+  </div>
+
+</div>
+
+          <div id="successMessage" class="success-message">
+            Votre message a bien été envoyé. Merci pour votre contact.
+          </div>
+
+          <div id="errorMessage" class="error-message">
+            Une erreur est survenue. Merci de réessayer.
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="contact-info-grid">
+
+        <div class="row g-4">
+
+          <div class="col-lg-5">
+
+            <div class="contact-card mb-4">
+
+              <h5>Équipe</h5>
+
+              <p>
+                <strong>Nicolas DAMON</strong><br>
+                Canopée Formation
+              </p>
+
+              <hr>
+
+              <p>
+                <strong>Sofiane Bahri</strong><br>
+                E.P.I - Espace Projets Interassociatifs de Vaulx-en-Velin
+              </p>
+
+            </div>
+
+            <div class="contact-card">
+
+              <h5>Les Ambassadeurs</h5>
+
+              <div class="ambassadeurs-list">
+                <span>Latyssia Abid</span>
+                <span>Rayan Abid</span>
+                <span>Souleimen Bessaadi</span>
+                <span>Nour Boughanem</span>
+                <span>Nor el Islam Chaib</span>
+                <span>Yousra Chaib</span>
+                <span>Ines Chaoui</span>
+                <span>Colline Didier</span>
+                <span>Mélissa Hamed</span>
+                <span>Nawal Hamed</span>
+                <span>Sarah Hamed</span>
+                <span>Sirine Hamed</span>
+                <span>Sarah Khellas</span>
+                <span>Célina Mohli</span>
+                <span>Dana Saaf</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-lg-7 partenaire-wrapper">
+
+            <div class="contact-card">
+
+              <h5>Partenaires</h5>
+
+              <div class="partenaires-list">
+                <span>Ville de Vaulx-en-Velin</span>
+                <span>Préfète de la région Auvergne-Rhône-Alpes</span>
+                <span>Office national des combattants et des victimes de guerre</span>
+                <span>Mémorial National de la prison de Montluc</span>
+                <span>Mémorial de la Shoah</span>
+                <span>Centre d'Histoire de la Résistance et de la Déportation</span>
+                <span>Comité du Monument Manouchian – Vaulx-en-Velin</span>
+                <span>Union Compatriotique Daron-Dourouperan 1880 (UCCD)</span>
+                <span>Soif de République</span>
+                <span>Lycée des Canuts</span>
+                <span>Collège Barbusse</span>
+                <span>Association mémoire de Vaulx-en-Velin</span>
+                <span>Centre Pilote d'Escalade et d'Alpinisme</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<div id="captchaModal" class="captcha-image-modal" aria-hidden="true">
+  <div class="captcha-image-box" role="dialog" aria-modal="true" aria-labelledby="captchaTitle">
+    <div class="captcha-image-header">
+      <h4 id="captchaTitle">Vérification anti-robot</h4>
+      <p id="captchaInstruction">Sélectionnez les bonnes images.</p>
+    </div>
+
+    <div class="captcha-image-body">
+      <div class="captcha-grid" id="captchaGrid"></div>
+    </div>
+
+    <div id="captchaFeedback" class="captcha-feedback">
+      Sélection incorrecte. Merci de sélectionner uniquement les images demandées.
+    </div>
+
+    <div class="captcha-actions">
+      <button type="button" id="captchaRefresh" class="captcha-btn-secondary">Changer</button>
+      <button type="button" id="captchaCancel" class="captcha-btn-secondary">Annuler</button>
+      <button type="button" id="captchaValidate" class="captcha-btn-primary">Valider</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Projet Citoyen. Tous droits réservés.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const form = document.getElementById("contactForm");
+  const successMessage = document.getElementById("successMessage");
+  const errorMessage = document.getElementById("errorMessage");
+  const formStartTime = document.getElementById("formStartTime");
+  const captchaVerified = document.getElementById("captchaVerified");
+  const captchaVerifiedNote = document.getElementById("captchaVerifiedNote");
+  const captchaModal = document.getElementById("captchaModal");
+  const captchaGrid = document.getElementById("captchaGrid");
+  const captchaInstruction = document.getElementById("captchaInstruction");
+  const captchaValidate = document.getElementById("captchaValidate");
+  const captchaCancel = document.getElementById("captchaCancel");
+  const captchaRefresh = document.getElementById("captchaRefresh");
+  const captchaFeedback = document.getElementById("captchaFeedback");
+
+  let pendingSubmit = false;
+  let currentTarget = null;
+
+  const captchaCategories = [
+    {
+      key: "velo",
+      label: "les vélos",
+      icons: ["🚲", "🚴", "🚴‍♀️", "🚵"]
+    },
+    {
+      key: "voiture",
+      label: "les voitures",
+      icons: ["🚗", "🚙", "🏎️", "🚘"]
+    },
+    {
+      key: "bus",
+      label: "les bus",
+      icons: ["🚌", "🚍", "🚎", "🚐"]
+    },
+    {
+      key: "moto",
+      label: "les motos",
+      icons: ["🏍️", "🛵"]
+    },
+    {
+      key: "train",
+      label: "les trains",
+      icons: ["🚆", "🚄", "🚅", "🚂"]
+    },
+    {
+      key: "arbre",
+      label: "les arbres",
+      icons: ["🌳", "🌲", "🌴"]
+    },
+    {
+      key: "maison",
+      label: "les maisons",
+      icons: ["🏠", "🏡", "🏘️"]
+    },
+    {
+      key: "chat",
+      label: "les chats",
+      icons: ["🐱", "😺", "🐈"]
+    }
+  ];
+
+  formStartTime.value = Date.now().toString();
+
+  function randomItem(items) {
+    return items[Math.floor(Math.random() * items.length)];
+  }
+
+  function shuffle(items) {
+    return [...items].sort(() => Math.random() - 0.5);
+  }
+
+  function createCaptchaChallenge() {
+    currentTarget = randomItem(captchaCategories);
+    captchaInstruction.textContent = "Sélectionnez toutes les images contenant " + currentTarget.label + ".";
+    captchaFeedback.classList.remove("show");
+    captchaGrid.innerHTML = "";
+
+    const otherCategories = captchaCategories.filter(category => category.key !== currentTarget.key);
+    const correctCount = Math.floor(Math.random() * 2) + 3; // 3 ou 4 bonnes réponses
+    const tiles = [];
+
+    for (let i = 0; i < correctCount; i++) {
+      tiles.push({
+        icon: randomItem(currentTarget.icons),
+        correct: true,
+        label: currentTarget.label
+      });
+    }
+
+    while (tiles.length < 9) {
+      const category = randomItem(otherCategories);
+      tiles.push({
+        icon: randomItem(category.icons),
+        correct: false,
+        label: category.label
+      });
+    }
+
+    shuffle(tiles).forEach((tile, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "captcha-tile";
+      button.dataset.correct = tile.correct ? "true" : "false";
+      button.setAttribute("aria-label", "Image " + (index + 1));
+      button.innerHTML = `
+        <span class="captcha-icon">${tile.icon}</span>
+        <span class="captcha-label">Image ${index + 1}</span>
+      `;
+
+      button.addEventListener("click", function() {
+        button.classList.toggle("selected");
+        captchaFeedback.classList.remove("show");
+      });
+
+      captchaGrid.appendChild(button);
+    });
+  }
+
+  function openCaptcha() {
+    createCaptchaChallenge();
+    captchaModal.classList.add("show");
+    captchaModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeCaptcha() {
+    captchaModal.classList.remove("show");
+    captchaModal.setAttribute("aria-hidden", "true");
+  }
+
+  function resetCaptcha() {
+    captchaVerified.value = "non";
+    captchaVerifiedNote.classList.remove("show");
+    captchaGrid.innerHTML = "";
+  }
+
+  function captchaIsCorrect() {
+    const tiles = Array.from(captchaGrid.querySelectorAll(".captcha-tile"));
+
+    return tiles.length > 0 && tiles.every(tile => {
+      const mustBeSelected = tile.dataset.correct === "true";
+      return tile.classList.contains("selected") === mustBeSelected;
+    });
+  }
+
+  async function sendForm() {
+    successMessage.style.display = "none";
+    errorMessage.style.display = "none";
+
+    const formData = new FormData(form);
+    const honeypotValue = formData.get("_gotcha");
+    const elapsedTime = Date.now() - Number(formStartTime.value || 0);
+
+    if (honeypotValue || elapsedTime < 3000) {
+      resetCaptcha();
+      errorMessage.textContent = "Vérification anti-robot échouée. Merci de réessayer.";
+      errorMessage.style.display = "block";
+      return;
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: formData,
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      if (response.ok) {
+        form.reset();
+        formStartTime.value = Date.now().toString();
+        resetCaptcha();
+        successMessage.style.display = "block";
+      } else {
+        errorMessage.textContent = "Une erreur est survenue. Merci de réessayer.";
+        errorMessage.style.display = "block";
+      }
+
+    } catch (error) {
+      errorMessage.textContent = "Une erreur est survenue. Merci de réessayer.";
+      errorMessage.style.display = "block";
+    }
+  }
+
+  captchaRefresh.addEventListener("click", function() {
+    createCaptchaChallenge();
+  });
+
+  captchaCancel.addEventListener("click", function() {
+    pendingSubmit = false;
+    closeCaptcha();
+  });
+
+  captchaValidate.addEventListener("click", async function() {
+    if (!captchaIsCorrect()) {
+      captchaFeedback.classList.add("show");
+      createCaptchaChallenge();
+      return;
+    }
+
+    captchaVerified.value = "oui";
+    captchaVerifiedNote.classList.add("show");
+    closeCaptcha();
+
+    if (pendingSubmit) {
+      pendingSubmit = false;
+      await sendForm();
+    }
+  });
+
+  captchaModal.addEventListener("click", function(event) {
+    if (event.target === captchaModal) {
+      pendingSubmit = false;
+      closeCaptcha();
+    }
+  });
+
+  form.addEventListener("input", function() {
+    if (captchaVerified.value === "oui") {
+      resetCaptcha();
+    }
+  });
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    successMessage.style.display = "none";
+    errorMessage.style.display = "none";
+
+    if (captchaVerified.value !== "oui") {
+      pendingSubmit = true;
+      openCaptcha();
+      return;
+    }
+
+    await sendForm();
+  });
+</script>
+
+</body>
+</html>
